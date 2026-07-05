@@ -1,0 +1,1198 @@
+<meta charset="UTF-8">
+<title>Manual do Maestro — Guia de Instalação e Configuração</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #0A0E14;
+    --card:     #14181A;
+    --card2:    #1A2030;
+    --accent:   #00FF87;
+    --accent2:  #00C866;
+    --text:     #E0E8F0;
+    --muted:    #5A6675;
+    --border:   #26303E;
+    --red:      #F84942;
+    --amber:    #FF9500;
+    --blue:     #3B9EFF;
+    --font-ui:  'Segoe UI', system-ui, sans-serif;
+    --font-mono:'Consolas', 'Courier New', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: 15px;
+    line-height: 1.65;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR ── */
+  nav {
+    width: 240px;
+    min-width: 240px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--card);
+    border-right: 1px solid var(--border);
+    padding: 28px 0 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    flex-shrink: 0;
+  }
+
+  .nav-logo {
+    padding: 0 20px 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  .nav-logo-title {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .nav-logo-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .nav-group-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 14px 20px 6px;
+  }
+
+  nav a {
+    display: block;
+    padding: 7px 20px 7px 16px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13.5px;
+    border-left: 3px solid transparent;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+  }
+
+  nav a:hover, nav a.ativo {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    background: rgba(0,255,135,0.05);
+  }
+
+  /* ── MAIN ── */
+  main {
+    flex: 1;
+    max-width: 860px;
+    padding: 56px 48px 80px;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    margin-bottom: 56px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,255,135,0.08);
+    border: 1px solid rgba(0,255,135,0.25);
+    border-radius: 4px;
+    padding: 4px 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+
+  .hero-badge::before {
+    content: '';
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulso 2s infinite;
+  }
+
+  @keyframes pulso {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero h1 {
+    font-family: var(--font-mono);
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.1;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+
+  .hero h1 span { color: var(--accent); }
+
+  .hero-desc {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.6;
+  }
+
+  .hero-modules {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  .module-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 13px;
+    color: var(--text);
+  }
+
+  .module-chip .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    margin-bottom: 64px;
+    scroll-margin-top: 32px;
+  }
+
+  .sec-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  section h2 {
+    font-family: var(--font-mono);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  section h2 .icon {
+    font-size: 22px;
+  }
+
+  section h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 28px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  section h3::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 16px;
+    background: var(--accent);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  p { margin-bottom: 14px; color: #C8D4E0; }
+
+  /* ── STEPS ── */
+  .steps { display: flex; flex-direction: column; gap: 0; margin: 20px 0; }
+
+  .step {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step-num {
+    font-family: var(--font-mono);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    min-width: 36px;
+    padding-top: 2px;
+  }
+
+  .step-body h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .step-body p {
+    font-size: 14px;
+    color: #8A98A8;
+    margin: 0;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 16px 0;
+  }
+
+  .card.destaque {
+    border-color: rgba(0,255,135,0.3);
+    background: rgba(0,255,135,0.04);
+  }
+
+  .card.aviso {
+    border-color: rgba(255,149,0,0.35);
+    background: rgba(255,149,0,0.05);
+  }
+
+  .card.erro {
+    border-color: rgba(248,73,66,0.35);
+    background: rgba(248,73,66,0.05);
+  }
+
+  .card-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .card.destaque .card-title { color: var(--accent); }
+  .card.aviso   .card-title { color: var(--amber); }
+  .card.erro    .card-title { color: var(--red); }
+  .card p { margin: 0; font-size: 14px; }
+
+  /* ── FOLDER TREE ── */
+  .folder-tree {
+    background: #0D1117;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 20px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 2;
+    margin: 16px 0;
+    overflow-x: auto;
+  }
+
+  .folder-tree .dir  { color: #58A6FF; }
+  .folder-tree .file { color: var(--accent); }
+  .folder-tree .note { color: var(--muted); font-style: italic; }
+  .folder-tree .new  { color: var(--amber); }
+
+  /* ── KEY-VALUE TABLE ── */
+  .kv-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+
+  .kv-table th {
+    text-align: left;
+    padding: 8px 14px;
+    background: var(--card2);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .kv-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    color: #C8D4E0;
+    vertical-align: top;
+  }
+
+  .kv-table tr:last-child td { border-bottom: none; }
+
+  .kv-table td:first-child {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+    white-space: nowrap;
+    width: 200px;
+  }
+
+  /* ── UI PILL (simulates buttons) ── */
+  .ui-btn {
+    display: inline-block;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .ui-btn.verde  { border-color: rgba(0,255,135,0.4); color: var(--accent); background: rgba(0,255,135,0.07); }
+  .ui-btn.red    { border-color: rgba(248,73,66,0.4); color: var(--red);    background: rgba(248,73,66,0.07); }
+  .ui-btn.amber  { border-color: rgba(255,149,0,0.4); color: var(--amber);  background: rgba(255,149,0,0.07); }
+
+  /* ── LED ── */
+  .led {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 4px;
+    border: 1px solid;
+  }
+
+  .led.verde  { color: var(--accent); border-color: rgba(0,255,135,0.3); background: rgba(0,255,135,0.07); }
+  .led.red    { color: var(--red);    border-color: rgba(248,73,66,0.3); background: rgba(248,73,66,0.07); }
+  .led.cinza  { color: var(--muted);  border-color: var(--border); }
+  .led.amber  { color: var(--amber);  border-color: rgba(255,149,0,0.3); background: rgba(255,149,0,0.07); }
+
+  /* ── FAQ ── */
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+  }
+
+  .faq-item:first-child { padding-top: 0; }
+
+  .faq-q {
+    font-weight: 700;
+    color: var(--text);
+    font-size: 14.5px;
+    margin-bottom: 8px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .faq-q::before {
+    content: 'P';
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--bg);
+    background: var(--accent);
+    border-radius: 3px;
+    padding: 1px 6px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .faq-a {
+    font-size: 14px;
+    color: #8A98A8;
+    padding-left: 30px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  footer strong { color: var(--accent); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    body { flex-direction: column; }
+    nav { width: 100%; min-width: unset; height: auto; position: relative; flex-direction: row; flex-wrap: wrap; padding: 16px; gap: 8px; overflow-x: auto; }
+    .nav-logo, .nav-group-label { display: none; }
+    nav a { padding: 6px 12px; border-left: none; border-bottom: 2px solid transparent; font-size: 12px; white-space: nowrap; }
+    nav a:hover, nav a.ativo { border-left-color: transparent; border-bottom-color: var(--accent); }
+    main { padding: 24px 20px 48px; }
+    .hero h1 { font-size: 28px; }
+    .kv-table td:first-child { width: 130px; }
+  }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-badge::before { animation: none; }
+  }
+</style>
+
+<!-- SIDEBAR -->
+<nav id="nav">
+  <div class="nav-logo">
+    <div class="nav-logo-title">📻 Maestro</div>
+    <div class="nav-logo-sub">Manual v4.0 — 2026</div>
+  </div>
+
+  <div class="nav-group-label">Início</div>
+  <a href="#instalacao">Instalação</a>
+  <a href="#licenca">Ativação de Licença</a>
+
+  <div class="nav-group-label">Módulos</div>
+  <a href="#hora-certa">📻 Hora Certa</a>
+  <a href="#censura">🔇 Censura Rádio</a>
+  <a href="#streaming">📡 Streaming Ao Vivo</a>
+  <a href="#vozdoBrasil">📻 Voz do Brasil</a>
+  <a href="#horarioPolitico">🎙 Horário Político</a>
+
+  <div class="nav-group-label">Ajuda</div>
+  <a href="#faq">Perguntas Frequentes</a>
+  <a href="#suporte">Suporte</a>
+</nav>
+
+<!-- MAIN -->
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">VERSÃO 4.0 · 03/07/2026</div>
+    <h1>Manual do<br><span>Maestro</span></h1>
+    <p class="hero-desc">
+      Guia completo de instalação e configuração para rádios FM, AM, comunitárias e <strong style="color:var(--text)">rádios web</strong>. Siga as etapas em ordem
+      e sua emissora estará operando em menos de 30 minutos.
+    </p>
+    <div class="hero-modules">
+      <div class="module-chip"><span class="dot" style="background:#00FF87"></span> Módulo Hora Certa</div>
+      <div class="module-chip"><span class="dot" style="background:#F84942"></span> Módulo Censura Rádio</div>
+      <div class="module-chip"><span class="dot" style="background:#3B9EFF"></span> Módulo Streaming Ao Vivo</div>
+      <div class="module-chip"><span class="dot" style="background:#FF9500"></span> Módulo Voz do Brasil</div>
+    </div>
+    <div style="margin-top:32px;border-radius:10px;overflow:hidden;border:1px solid var(--border);box-shadow:0 8px 32px rgba(0,0,0,0.5)">
+      <div style="background:var(--card2);padding:8px 14px;font-family:var(--font-mono);font-size:11px;color:var(--muted);display:flex;align-items:center;gap:8px">
+        <span style="display:inline-flex;gap:5px"><span style="width:10px;height:10px;border-radius:50%;background:#F84942;display:inline-block"></span><span style="width:10px;height:10px;border-radius:50%;background:#FF9500;display:inline-block"></span><span style="width:10px;height:10px;border-radius:50%;background:#00FF87;display:inline-block"></span></span>
+        Maestro v4.0 — Visão Geral dos Módulos
+      </div>
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABLMAAAKGCAYAAACx5dlGAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAJBUSURBVHhe7f1trL7bdt93bR8/h2ClyI3rEAcXnTouTSTHCdgVyBDUSijgyi+cTTlAE3KOTuumJzIlRqUVRSoPhthvQHlBtCm05EUq1VYldhXjOJUqlSflQTKFLeM2UJ3SxMdujV1C6iqRvfDca4/j33+sMeac18O87zmv6zulj9Y1xxjzute91vqP/7qG/97nvZdfX3/qT/2p8uHjpddl9ebK2nsfFmu29e/+hV+7jd/9u3/3l/Xk9tZFez3Tykc1V8ZisVgsFovFYrFYrHhVh1nlujaEqu39dZZjsWZc0XABeCQWi8VisVgsFovFYsXrve/93u99+cEf/MF3lJjFfd7nlNZFtVkOmM0P/EPAc0U/lwAAAABwR359/C+zWCwWi8VisVgsFovFYrFYrNkWwywWi8VisVgsFovFYrFYLNYyi2EWi8VisVgsFovFYrFYLBZrmcUwi8VisVgsFovFYrFYLBaLtcximMVisVgsFovFYrFYLBaLxVpmMcxisVgsFovFYrFYLBaLxWItsw4Ps/6tX/irL//z/+//8eXzv/BjL3/45/7Myx//G//7lx//q3/x5W/8yn/wSQWLxWKxWCwWi8VisVgsFot1zto9zPq3funnXr7/S//bl6/4hf/+y1f98595+Zp/7Pe/fM0/8p9/+ep/6r/08pX/yj/88lt+8X/88iN/7adefvVXf/WTEywWi8VisVgsFovFYrFYLNaxtWuY9Rd/6f/18lt/6X/28tX/k+99+fpv+jteftM3fOMbX/cdn3751P/pH3v5B770z738yn/4K5+cZLFYLBaLxWKxWCwWi8VisfavzcOs8i+yyiDra/+bf284xHrHN37Ty1f+y599+Qf/2p/+5DSLxWKxWCwWi8VisVgsFita7733XpfZVvmc/tJf+kuf7N6ukjvz8948zPq+n//nP/4XWeHwKlD+5danfvaHXn7i5/6vn9zh7dJvSPbmWm9a861av+x1I2esI/fJzrbuOeI1WSwWi8VisVgsFovFYo1bPc/jMz6zl2HVV3/t14UDrVpu79o0zPrZL33x5Sv+2j/18YDqa7//P/3yFf+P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" alt="Tela principal do Maestro mostrando os 4 módulos" style="width:100%;display:block;max-width:100%">
+    </div>
+  </div>
+
+  
+  <!-- ══════════════════ PARA QUEM ══════════════════ -->
+  <section id="para-quem" style="background:linear-gradient(135deg,var(--card) 0%,rgba(0,255,135,0.04) 100%);border:1px solid rgba(0,255,135,0.2);border-radius:12px;padding:36px 40px;margin-bottom:0">
+    <div class="sec-eyebrow">Público-alvo</div>
+    <h2 style="font-size:26px;margin-bottom:12px">Para quem é o Maestro?</h2>
+    <p style="color:var(--muted);margin-bottom:28px;font-size:15px">O Maestro foi desenvolvido para <strong style="color:var(--text)">todo tipo de emissora de rádio no Brasil</strong> que precisa de automação profissional, independente do porte ou tipo de licença:</p>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:20px">
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:24px 20px">
+        <div style="font-size:30px;margin-bottom:12px">📡</div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px">Rádios Comerciais</div>
+        <p style="font-size:13.5px;color:var(--muted);line-height:1.65">Emissoras AM e FM comerciais que precisam de hora certa profissional, streaming ao vivo e cumprimento automático da Voz do Brasil.</p>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:24px 20px">
+        <div style="font-size:30px;margin-bottom:12px">🌐</div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue);margin-bottom:8px">Rádios Web</div>
+        <p style="font-size:13.5px;color:var(--muted);line-height:1.65">Emissoras exclusivamente online que transmitem via Icecast ou Shoutcast e precisam de hora certa profissional, censura e automação sem burocracia de licença de radiodifusão.</p>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:24px 20px">
+        <div style="font-size:30px;margin-bottom:12px">🎓</div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px">Rádios Educativas</div>
+        <p style="font-size:13.5px;color:var(--muted);line-height:1.65">Emissoras universitárias e educativas públicas que precisam de gravação de censura e automação de programação sem equipe técnica dedicada.</p>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:24px 20px">
+        <div style="font-size:30px;margin-bottom:12px">🏘️</div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--amber);margin-bottom:8px">Rádios Comunitárias</div>
+        <p style="font-size:13.5px;color:var(--muted);line-height:1.65">Rádios comunitárias FM de todo o Brasil com estrutura enxuta que precisam de automação completa com custo acessível.</p>
+      </div>
+    </div>
+    <div style="padding:14px 20px;background:rgba(0,255,135,0.06);border:1px solid rgba(0,255,135,0.25);border-radius:8px;font-size:13.5px;color:var(--muted)">
+      ✅ <strong style="color:var(--text)">Funciona em qualquer emissora</strong> — rádios web, comerciais, educativas e comunitárias, do interior ao grande centro, com operação solo ou em equipe reduzida.
+    </div>
+  </section>
+<!-- ══════════════════ INSTALAÇÃO ══════════════════ -->
+  <section id="instalacao">
+    <div class="sec-eyebrow">Passo a Passo</div>
+    <h2><span class="icon">💿</span> Instalação</h2>
+
+    <p>Antes de começar, verifique se o seu computador atende ao requisito mínimo:</p>
+
+    <div class="card destaque">
+      <div class="card-title">✔ Requisito mínimo</div>
+      <p>Windows 10 ou superior (64 bits). Não funciona em Windows 7, 8 ou versões 32 bits.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Localize o arquivo de instalação</h4>
+          <p>O arquivo se chama <strong>RelogioFalante-Setup.exe</strong>. Ele foi enviado pelo desenvolvedor ou está na pasta que você baixou.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Execute como Administrador</h4>
+          <p>Isso é obrigatório. Sem o modo administrador, o programa não consegue criar as pastas necessárias e a instalação falhará.</p>
+
+          <div style="background:#0D1117;border:1px solid var(--border);border-radius:8px;padding:18px 20px;margin:14px 0">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">Como fazer passo a passo:</div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <span style="font-family:var(--font-mono);font-size:11px;background:var(--accent);color:#000;border-radius:3px;padding:2px 7px;font-weight:700;flex-shrink:0;margin-top:2px">A</span>
+                <span style="font-size:13.5px;color:#C8D4E0">Localize o arquivo <strong>RelogioFalante-Setup.exe</strong> na pasta onde foi salvo (geralmente em <em>Downloads</em>).</span>
+              </div>
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <span style="font-family:var(--font-mono);font-size:11px;background:var(--accent);color:#000;border-radius:3px;padding:2px 7px;font-weight:700;flex-shrink:0;margin-top:2px">B</span>
+                <span style="font-size:13.5px;color:#C8D4E0"><strong>NÃO dê dois cliques.</strong> Em vez disso, clique uma vez com o <strong>botão direito do mouse</strong> sobre o arquivo.</span>
+              </div>
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <span style="font-family:var(--font-mono);font-size:11px;background:var(--accent);color:#000;border-radius:3px;padding:2px 7px;font-weight:700;flex-shrink:0;margin-top:2px">C</span>
+                <span style="font-size:13.5px;color:#C8D4E0">Um menu aparecerá. Clique na opção <strong>"Executar como administrador"</strong> (geralmente com um ícone de escudo azul e amarelo ao lado).</span>
+              </div>
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <span style="font-family:var(--font-mono);font-size:11px;background:var(--accent);color:#000;border-radius:3px;padding:2px 7px;font-weight:700;flex-shrink:0;margin-top:2px">D</span>
+                <span style="font-size:13.5px;color:#C8D4E0">O Windows mostrará uma janela perguntando <strong>"Deseja permitir que este aplicativo faça alterações no dispositivo?"</strong> — clique em <strong>Sim</strong>.</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:rgba(248,73,66,0.06);border:1px solid rgba(248,73,66,0.3);border-radius:6px;padding:12px 16px;margin-top:4px;font-size:13px;color:#C8D4E0">
+            <strong style="color:var(--red)">✘ Não aparece "Executar como administrador"?</strong><br>
+            Isso pode acontecer se você estiver usando uma conta limitada no Windows. Nesse caso, peça para o dono ou responsável pelo computador fazer a instalação com a senha de administrador.
+          </div>
+
+          <div style="background:rgba(255,149,0,0.07);border:1px solid rgba(255,149,0,0.4);border-radius:8px;padding:16px 18px;margin-top:12px">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px">⚠ Windows pode exibir um aviso de segurança</div>
+            <p style="font-size:13.5px;color:#C8D4E0;margin-bottom:14px">É normal aparecer a mensagem <strong>"O Windows protegeu seu computador"</strong>. O programa é seguro — o aviso ocorre porque o instalador não possui certificado digital. Siga os passos abaixo para continuar:</p>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <span style="font-family:var(--font-mono);font-size:11px;background:var(--amber);color:#000;border-radius:3px;padding:2px 7px;font-weight:700;flex-shrink:0;margin-top:2px">1</span>
+                <span style="font-size:13.5px;color:#C8D4E0">Na janela azul de aviso, clique em <strong>"Mais informações"</strong> (texto clicável no centro da tela).</span>
+              </div>
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <span style="font-family:var(--font-mono);font-size:11px;background:var(--amber);color:#000;border-radius:3px;padding:2px 7px;font-weight:700;flex-shrink:0;margin-top:2px">2</span>
+                <span style="font-size:13.5px;color:#C8D4E0">O botão <strong>"Executar mesmo assim"</strong> aparecerá na parte inferior — clique nele.</span>
+              </div>
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <span style="font-family:var(--font-mono);font-size:11px;background:var(--amber);color:#000;border-radius:3px;padding:2px 7px;font-weight:700;flex-shrink:0;margin-top:2px">3</span>
+                <span style="font-size:13.5px;color:#C8D4E0">Confirme com <strong>"Sim"</strong> quando o Windows perguntar se deseja permitir as alterações.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Siga o assistente de instalação</h4>
+          <p>Clique em <strong>Avançar</strong> nas telas do instalador. O programa será instalado automaticamente em <code style="font-family:var(--font-mono);font-size:13px;color:var(--accent)">C:\RelogioFalante</code>. Não é necessário mudar o caminho.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>Crie um atalho na área de trabalho</h4>
+          <p>Na tela de opções, marque <strong>"Criar atalho na Área de Trabalho"</strong> para facilitar o acesso diário.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h4>Conclua e abra o programa</h4>
+          <p>Marque <strong>"Iniciar o Maestro"</strong> e clique em <strong>Concluir</strong>. O programa abrirá automaticamente.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card aviso">
+      <div class="card-title">⚠ Importante — Primeira abertura</div>
+      <p>Na primeira vez que o programa abrir, ele iniciará automaticamente um <strong>período de avaliação de 7 dias</strong>. Você pode usar todas as funções normalmente durante este período. No 8º dia, será necessário inserir uma chave de ativação para continuar usando.</p>
+    </div>
+
+    <h3>O que é instalado no seu computador</h3>
+    <p>Após a instalação, a seguinte estrutura de pastas será criada em <code style="font-family:var(--font-mono);font-size:13px;color:var(--accent)">C:\RelogioFalante</code>:</p>
+
+    <div class="folder-tree">
+<span class="dir">C:\RelogioFalante\</span>
+├── <span class="dir">Horarios\</span>          <span class="note">← locução de horas e minutos (HRS*.mp3, MIN*.mp3)</span>
+├── <span class="dir">jinglehora\</span>        <span class="note">← jingles que tocam na virada da hora</span>
+├── <span class="dir">Vinhetas Bloco Comercial\</span>  <span class="note">← vinhetas do bloco comercial</span>
+├── <span class="dir">Saida\</span>             <span class="note">← onde o HoraCerta.mp3 é gerado</span>
+└── RelogioFalante.exe
+    </div>
+  </section>
+
+  <!-- ══════════════════ LICENÇA ══════════════════ -->
+  <section id="licenca">
+    <div class="sec-eyebrow">Ativação</div>
+    <h2><span class="icon">🔑</span> Ativação de Licença</h2>
+
+    <p>Ao expirar o período de avaliação de 7 dias, o programa exibirá automaticamente a tela de ativação. Veja como proceder:</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Anote sua Chave da Máquina</h4>
+          <p>Na tela de ativação, você verá um código no formato <code style="font-family:var(--font-mono);color:var(--accent)">XXXX-XXXX-XXXX</code>. Este código é único para o seu computador. <strong>Copie este código</strong> clicando sobre ele.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Envie para o desenvolvedor</h4>
+          <p>Encaminhe a Chave da Máquina para o desenvolvedor por WhatsApp ou e-mail. Ele gerará sua chave de ativação personalizada.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Digite a Chave de Ativação</h4>
+          <p>Cole a chave recebida no campo <strong>"Chave de ativação"</strong> e clique em <span class="ui-btn verde">Ativar</span>. A mensagem <strong>"✔ Licença ativada com sucesso!"</strong> confirmará a ativação.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="color:var(--blue)">ℹ Sobre a licença por máquina</div>
+      <p style="margin:0">A chave de ativação funciona apenas no computador onde foi gerada. Se você trocar de computador, será necessário solicitar uma nova chave ao desenvolvedor.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════ HORA CERTA ══════════════════ -->
+  <section id="hora-certa">
+    <div class="sec-eyebrow">Módulo 1</div>
+    <h2><span class="icon">📻</span> Módulo Hora Certa</h2>
+
+    <p><strong>O que faz:</strong> Gera automaticamente um arquivo de áudio com a locução da hora atual — por exemplo: <em>"São quatorze horas e trinta minutos"</em> — a cada minuto, prontos para tocar na sua rádio.</p>
+
+    <h3>Como funciona na prática</h3>
+    <p>A cada minuto, o programa monta o áudio da hora nesta ordem:</p>
+
+    <table class="kv-table">
+      <tr><th>Posição</th><th>O que toca</th><th>De onde vem</th></tr>
+      <tr><td>1º</td><td>Vinheta do bloco comercial</td><td>Pasta <code style="font-size:12px">Vinhetas Bloco Comercial\</code></td></tr>
+      <tr><td>2º</td><td>Jingle da hora</td><td>Pasta <code style="font-size:12px">jinglehora\</code></td></tr>
+      <tr><td>3º</td><td>Locução da hora — ex: "quatorze horas"</td><td>Pasta <code style="font-size:12px">Horarios\HRS14.mp3</code></td></tr>
+      <tr><td>4º</td><td>Locução do minuto — ex: "e trinta minutos"</td><td>Pasta <code style="font-size:12px">Horarios\MIN30.mp3</code></td></tr>
+    </table>
+
+    <div class="card aviso">
+      <div class="card-title">⚠ Se o minuto for zero (ex: 14h00)</div>
+      <p>A locução do minuto é <strong>omitida automaticamente</strong>. O áudio ficará: Vinheta → Jingle → "quatorze horas" (sem mencionar os minutos).</p>
+    </div>
+
+    <h3>Preparando os áudios</h3>
+    <p>Os arquivos de locução já vêm instalados na pasta <code style="font-family:var(--font-mono);font-size:13px;color:var(--accent)">C:\RelogioFalante\Horarios\</code>. Você não precisa fazer nada com eles a não ser que queira trocar a voz.</p>
+
+    <p>O que você <strong>precisa colocar</strong> são os seus jingles e vinhetas:</p>
+
+    <div class="folder-tree">
+<span class="dir">C:\RelogioFalante\</span>
+├── <span class="dir">Horarios\</span>           <span class="note">← NÃO mexa (já vem pronto)</span>
+│   ├── HRS 0.mp3 ... HRS23.mp3
+│   └── MIN00.mp3 ... MIN59.mp3
+│
+├── <span class="new">jinglehora\</span>         <span class="note">← coloque aqui os jingles da virada da hora</span>
+│   ├── <span class="new">jingle_a.mp3</span>
+│   └── <span class="new">jingle_b.mp3</span>    <span class="note">← vai alternando entre eles em rodízio</span>
+│
+└── <span class="new">Vinhetas Bloco Comercial\</span>  <span class="note">← spots comerciais que tocam antes do horário</span>
+    └── <span class="new">spot_comercial.mp3</span>
+    </div>
+
+    <div class="card destaque">
+      <div class="card-title">✔ Rodízio automático de jingles</div>
+      <p>Se você colocar vários MP3s na pasta <code style="font-family:var(--font-mono);font-size:12px">jinglehora\</code>, o sistema toca um diferente a cada hora, em ordem alfabética. Na última, volta para o primeiro. Para controlar a ordem, nomeie os arquivos: <code style="font-family:var(--font-mono);font-size:12px">01_jingle.mp3</code>, <code style="font-family:var(--font-mono);font-size:12px">02_jingle.mp3</code>…</p>
+    </div>
+
+    <h3>Resultado gerado</h3>
+    <p>O arquivo final é salvo automaticamente em:</p>
+    <div class="folder-tree"><span class="file">C:\RelogioFalante\Saida\HoraCerta.mp3</span></div>
+    <p>Configure sua mesa de som ou software de automação (Jazler, Winamp, etc.) para tocar <strong>sempre este arquivo</strong>. Ele é atualizado automaticamente a cada minuto — você não precisa fazer nada.</p>
+
+    <h3>Configurando o Módulo Hora Certa</h3>
+    <p>Clique em <span class="ui-btn">⚙ Configurações</span> para ajustar as opções abaixo:</p>
+
+    <table class="kv-table">
+      <tr><th>Campo</th><th>O que é</th><th>Exemplo</th></tr>
+      <tr><td>Nome da Emissora</td><td>Aparece no título da janela e na bandeja do Windows</td><td>Guaribas FM</td></tr>
+      <tr><td>Pasta de vozes</td><td>Onde estão os arquivos HRS*.mp3 e MIN*.mp3</td><td>C:\RelogioFalante\Horarios</td></tr>
+      <tr><td>Jingles da horária</td><td>Pasta dos jingles que tocam na virada da hora</td><td>C:\RelogioFalante\jinglehora</td></tr>
+      <tr><td>Saída horária</td><td>Caminho do arquivo final gerado</td><td>C:\RelogioFalante\Saida\HoraCerta.mp3</td></tr>
+      <tr><td>Horário início / fim</td><td>Período em que o programa gera os horários</td><td>06:00 até 23:59</td></tr>
+      <tr><td>Ativo ao iniciar</td><td>Se marcado, começa a gerar automaticamente ao abrir o programa</td><td>✓ Recomendado</td></tr>
+    </table>
+
+    <h3>Botões do Módulo Hora Certa</h3>
+
+    <table class="kv-table">
+      <tr><th>Botão</th><th>O que faz</th></tr>
+      <tr><td><span class="ui-btn verde">⚡ Gerar Agora</span></td><td>Gera imediatamente o áudio do horário atual, sem esperar o próximo minuto. Use para testar.</td></tr>
+      <tr><td><span class="ui-btn">▶ Ouvir Preview</span></td><td>Reproduz o último arquivo gerado direto no computador para você conferir como ficou.</td></tr>
+      <tr><td><span class="ui-btn">⏸ Pausar</span></td><td>Para a geração automática. Clique em <strong>Retomar</strong> para voltar a gerar.</td></tr>
+      <tr><td><span class="ui-btn">Banco de voz</span></td><td>Se você tiver mais de uma voz instalada, selecione aqui qual usar.</td></tr>
+    </table>
+
+    <h3>Trocando a voz (banco de vozes alternativo)</h3>
+    <p>Se quiser usar uma voz diferente da padrão, crie uma subpasta dentro de <code style="font-family:var(--font-mono);font-size:13px;color:var(--accent)">Horarios\</code> com os novos arquivos:</p>
+
+    <div class="folder-tree">
+<span class="dir">C:\RelogioFalante\Horarios\</span>
+├── HRS 0.mp3 ... MIN59.mp3   <span class="note">← voz padrão</span>
+└── <span class="new">Locutor2\</span>                <span class="note">← nova voz</span>
+    ├── <span class="new">HRS 0.mp3</span>
+    └── <span class="new">MIN00.mp3 ...</span>
+    </div>
+
+    <p>Após criar a subpasta, o nome <strong>Locutor2</strong> aparecerá automaticamente no menu <strong>Banco de voz</strong> na tela principal.</p>
+  </section>
+
+  <!-- ══════════════════ CENSURA ══════════════════ -->
+  <section id="censura">
+    <div class="sec-eyebrow">Módulo 2</div>
+    <h2><span class="icon">🔇</span> Módulo Censura Rádio</h2>
+
+    <p><strong>O que faz:</strong> Grava continuamente o áudio da sua programação ao vivo, dividindo em segmentos com duração que você escolhe. Útil para guardar registros de transmissão e cumprir obrigações legais de rádios licenciadas.</p>
+
+    <h3>Configurando o dispositivo de captura</h3>
+    <p>Antes de gravar, você precisa dizer ao programa de onde vem o áudio:</p>
+
+    <table class="kv-table">
+      <tr><th>Campo</th><th>O que selecionar</th></tr>
+      <tr><td>Dispositivo</td><td>Escolha a entrada de áudio ligada à mesa de som ou ao computador que transmite. Geralmente aparece como <em>"Linha In"</em>, <em>"Estéreo Mix"</em> ou o nome da placa de som.</td></tr>
+      <tr><td>Formato</td><td><strong>MP3</strong> para economizar espaço em disco. WAV se precisar de qualidade máxima sem compressão.</td></tr>
+      <tr><td>Segmento</td><td>A cada quantos minutos o programa corta e inicia um novo arquivo. Ex: <strong>60 min</strong> = um arquivo por hora.</td></tr>
+    </table>
+
+    <div class="card aviso">
+      <div class="card-title">⚠ Não aparece nenhum dispositivo?</div>
+      <p>Vá em <strong>Painel de Controle → Som → Gravação</strong> e verifique se o dispositivo está habilitado. Clique com o botão direito na área da lista e marque <strong>"Mostrar dispositivos desabilitados"</strong>.</p>
+    </div>
+
+    <h3>Iniciando a gravação</h3>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Selecione o dispositivo, formato e segmento</h4>
+          <p>Faça as escolhas antes de iniciar. Esses campos ficam bloqueados durante a gravação.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Clique em Iniciar</h4>
+          <p>O indicador <span class="led red">● GRAVANDO</span> começará a piscar em vermelho e o medidor VU mostrará o nível de áudio capturado.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Monitore o nível</h4>
+          <p>O medidor VU deve mostrar movimento constante. Se estiver sempre no zero, o dispositivo está errado ou o cabo não está conectado.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>Para encerrar, clique em Parar</h4>
+          <p>O arquivo atual é finalizado e salvo. O indicador <span class="led cinza">● GRAVANDO</span> apaga.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3>Onde ficam os arquivos gravados</h3>
+    <p>Os arquivos são salvos automaticamente em:</p>
+    <div class="folder-tree"><span class="dir">Documentos\RelogioFalante\Censura\</span>
+└── <span class="file">censura_20260703_140000.mp3</span>  <span class="note">← data e hora no nome</span></div>
+
+    <p>O nome do arquivo contém a data e hora de início da gravação, facilitando a busca posterior.</p>
+
+    <div class="card destaque">
+      <div class="card-title">✔ Dica — Segmentar sem parar</div>
+      <p>O botão <span class="ui-btn verde">💾 Salvar Segmento</span> fecha o arquivo atual e já inicia um novo <strong>sem interromper a gravação</strong>. Use para dividir manualmente quando necessário.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════ STREAMING ══════════════════ -->
+  <section id="streaming">
+    <div class="sec-eyebrow">Módulo 3</div>
+    <h2><span class="icon">📡</span> Módulo Streaming Ao Vivo</h2>
+
+    <p><strong>O que faz:</strong> Transmite ao vivo o áudio do seu computador para um servidor de streaming na internet (Icecast ou Shoutcast), permitindo que ouvintes de qualquer lugar ouçam sua rádio.</p>
+
+    <h3>Icecast ou Shoutcast — qual escolher?</h3>
+
+    <table class="kv-table">
+      <tr><th>Protocolo</th><th>Quando usar</th></tr>
+      <tr><td>Icecast</td><td>Servidores modernos. A maioria dos provedores de streaming atuais usa Icecast. Se em dúvida, escolha este.</td></tr>
+      <tr><td>Shoutcast</td><td>Servidores mais antigos (legado). Use se o seu provedor especificar Shoutcast ou SHOUTcast v1.</td></tr>
+    </table>
+
+    <h3>Preenchendo os dados do servidor</h3>
+    <p>Peça essas informações para o seu provedor de servidor de streaming:</p>
+
+    <table class="kv-table">
+      <tr><th>Campo</th><th>O que é</th><th>Exemplo</th></tr>
+      <tr><td>URL / Servidor</td><td>Endereço do servidor (sem http://)</td><td>radio.seuservidor.com.br</td></tr>
+      <tr><td>Porta</td><td>Número da porta de conexão</td><td>8000</td></tr>
+      <tr><td>Mount Point</td><td><em>(só Icecast)</em> Caminho do stream</td><td>/radio</td></tr>
+      <tr><td>Stream / SID</td><td><em>(só Shoutcast)</em> Número do stream</td><td>1</td></tr>
+      <tr><td>Senha</td><td>Senha fornecida pelo provedor</td><td>minhasenha123</td></tr>
+      <tr><td>Dispositivo</td><td>Entrada de áudio a ser transmitida</td><td>Mesa de som / Estéreo Mix</td></tr>
+      <tr><td>Bitrate</td><td>Qualidade do áudio transmitido</td><td>128 kbps (padrão FM)</td></tr>
+      <tr><td>Sample Rate</td><td>Taxa de amostragem</td><td>44100 Hz</td></tr>
+    </table>
+
+    <div class="card destaque">
+      <div class="card-title">✔ Salvar configuração</div>
+      <p>Após preencher todos os campos, clique em <span class="ui-btn">💾 Salvar Config</span> para não precisar digitar novamente na próxima vez.</p>
+    </div>
+
+    <h3>Iniciando o streaming</h3>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Preencha e salve os dados do servidor</h4>
+          <p>Confirme que URL, porta, senha e mount point estão corretos.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Selecione o dispositivo de áudio</h4>
+          <p>Escolha a entrada que está ligada à mesa de som ou ao áudio do computador.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Clique em ▶ Iniciar Streaming</h4>
+          <p>Se a conexão for bem-sucedida, o indicador <span class="led red">◉ AO VIVO</span> começará a piscar em vermelho e o log mostrará <strong>"✓ Streaming iniciado"</strong>.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>Para encerrar, clique em ■ Parar</h4>
+          <p>O indicador muda para <span class="led cinza">◉ OFFLINE</span> e a transmissão é encerrada.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card erro">
+      <div class="card-title">✘ Streaming não conecta?</div>
+      <p>Verifique: (1) URL e porta corretas — copie exatamente do seu provedor; (2) Senha correta — diferencia maiúsculas e minúsculas; (3) Protocolo correto — tente alternar entre Icecast e Shoutcast; (4) Firewall ou antivírus bloqueando a saída na porta configurada.</p>
+    </div>
+
+    <h3>Presets de servidor</h3>
+    <p>Se você trabalha com mais de um servidor, use os <strong>Presets</strong> para salvar e carregar configurações com um clique. Clique em <span class="ui-btn">+ Salvar Preset</span> após preencher os dados de um servidor.</p>
+  </section>
+
+  <!-- ══════════════════ VOZ DO BRASIL ══════════════════ -->
+  <section id="vozdoBrasil">
+    <div class="sec-eyebrow">Módulo 4</div>
+    <h2><span class="icon">📻</span> Módulo Voz do Brasil</h2>
+
+    <p><strong>O que faz:</strong> Recebe e reproduz ao vivo o stream de áudio da <strong>Voz do Brasil</strong> e, automaticamente, silencia o Jazler enquanto a transmissão obrigatória está no ar. Ao encerrar, o Jazler retoma normalmente.</p>
+
+    <div class="card aviso">
+      <div class="card-title">⚠ Obrigatoriedade legal</div>
+      <p>Rádios Comerciais, Educativas e Comunitárias de todo o Brasil são obrigadas por lei a retransmitir a Voz do Brasil nos dias úteis. Este módulo automatiza essa obrigação — o programa inicia e encerra a transmissão no horário certo sem intervenção humana.</p>
+    </div>
+
+    <h3>Configurando o Módulo Voz do Brasil</h3>
+    <p>Todas as configurações ficam diretamente na coluna <strong>MÓDULO VOZ DO BRASIL</strong> na tela principal.</p>
+
+    <table class="kv-table">
+      <tr><th>Campo</th><th>O que é</th><th>Exemplo</th></tr>
+      <tr><td>URL Voz do Brasil</td><td>Endereço do stream de áudio fornecido pela EBC ou pelo seu provedor de retransmissão</td><td>http://audio.ebc.com.br:8000/vozdoBrasil</td></tr>
+      <tr><td>Placa de áudio Jazler</td><td>Dispositivo de saída onde o Jazler está tocando. O programa silencia apenas este dispositivo durante a transmissão</td><td>Alto-falantes (Realtek High Definition Audio)</td></tr>
+      <tr><td>Nome do app no mixer</td><td>Nome do processo do Jazler no Mixer de Volume do Windows</td><td>Jazler</td></tr>
+      <tr><td>Hora de encerramento</td><td>Horário em que o programa para automaticamente a transmissão</td><td>20:00</td></tr>
+    </table>
+
+    <div class="card destaque">
+      <div class="card-title">✔ Salvar configurações</div>
+      <p>Após preencher os campos, clique em <span class="ui-btn verde">Salvar Configurações</span> para gravar. O botão <span class="ui-btn verde">▶ Iniciar Voz do Brasil</span> fica ao lado — use-o para iniciar a transmissão imediatamente após salvar.</p>
+    </div>
+
+    <h3>Iniciar e parar a transmissão</h3>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Preencha a URL do stream e os dados do Jazler</h4>
+          <p>Obtenha a URL de retransmissão com seu provedor. Selecione a placa de áudio onde o Jazler toca e confirme o nome do aplicativo no mixer.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Defina a hora de encerramento e clique em Salvar Configurações</h4>
+          <p>Digite o horário no formato <code style="font-family:var(--font-mono);font-size:13px;color:var(--accent)">HH:mm</code> — por exemplo <strong>20:00</strong>. Clique em <span class="ui-btn verde">Salvar Configurações</span> para gravar.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Clique em ▶ Iniciar Voz do Brasil</h4>
+          <p>O indicador <span class="led red">◉ AO VIVO</span> acende, o medidor VU aparece mostrando o nível do stream e o Jazler é silenciado automaticamente.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>Para encerrar, clique em ■ Parar Transmissão</h4>
+          <p>O stream é interrompido, o Jazler volta ao volume normal e o indicador muda para <span class="led cinza">● OFFLINE</span>.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3>⚡ Acionar Modo Manual</h3>
+    <p>O botão <span class="ui-btn verde">⚡ Acionar Modo Manual</span> permite iniciar o stream da Voz do Brasil imediatamente, fora do horário automático — útil quando a emissora precisa antecipar ou adiar a transmissão.</p>
+
+    <table class="kv-table">
+      <tr><th>Estado</th><th>Aparência do botão</th><th>O que acontece</th></tr>
+      <tr><td>Modo automático (padrão)</td><td><span class="ui-btn verde">⚡ Acionar Modo Manual</span></td><td>Clique inicia o stream agora e ativa o modo manual</td></tr>
+      <tr><td>Modo manual ativo</td><td><span class="ui-btn amber">⏹ Manual ATIVO — Voltar ao Auto</span></td><td>Clique para o stream e retorna ao modo automático</td></tr>
+    </table>
+
+    <h3>AUTO IA — Início e encerramento automáticos</h3>
+    <p>Quando a URL do stream está configurada, o badge <strong>🤖 AUTO — Seg–Sex 19h00</strong> aparece piscando. Isso indica que o modo automático está ativo:</p>
+
+    <table class="kv-table">
+      <tr><th>Evento</th><th>O que acontece</th></tr>
+      <tr><td>Segunda a sexta, 19h00</td><td>O programa inicia automaticamente a transmissão da Voz do Brasil, sem qualquer ação do operador</td></tr>
+      <tr><td>Horário de encerramento</td><td>O programa encerra a transmissão automaticamente no horário definido no campo <strong>Hora de encerramento</strong></td></tr>
+      <tr><td>Fins de semana</td><td>O sistema não inicia automaticamente — apenas nos dias úteis (segunda a sexta)</td></tr>
+    </table>
+
+    <h3>Reconexão automática</h3>
+    <p>Se o stream cair durante a transmissão, o módulo tenta reconectar automaticamente a cada 5 segundos. O indicador exibirá <span class="led amber">↺ Reconectando...</span> enquanto aguarda.</p>
+
+    <div class="card erro">
+      <div class="card-title">✘ Stream não conecta?</div>
+      <p>Verifique: (1) A URL está correta — tente abrir em um navegador; (2) Sua conexão com a internet está funcionando; (3) O provedor do stream está no ar; (4) Nenhum firewall está bloqueando a porta configurada.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════ HORÁRIO POLÍTICO ══════════════════ -->
+  <section id="horarioPolitico">
+    <div class="sec-eyebrow">Módulo 5</div>
+    <h2><span class="icon">🎙</span> Módulo Horário Político</h2>
+
+    <p><strong>O que faz:</strong> Recebe e reproduz ao vivo o stream de áudio do <strong>Horário Político Eleitoral Gratuito (HPEG)</strong> em dois períodos diários, de segunda a sábado. Cada período tem URL e horários próprios, independentes da Voz do Brasil.</p>
+
+    <div class="card aviso">
+      <div class="card-title">⚠ Obrigatoriedade legal</div>
+      <p>Emissoras de rádio comerciais, educativas e comunitárias são obrigadas a transmitir o Horário Político nos períodos determinados pelo TSE. Este módulo automatiza a transmissão nos dois blocos diários — manhã e tarde — sem necessidade de intervenção do operador.</p>
+    </div>
+
+    <h3>Configurando o Módulo Horário Político</h3>
+    <p>As configurações ficam na seção <strong>── HORÁRIO POLÍTICO ──</strong> dentro do módulo Voz do Brasil, na tela principal.</p>
+
+    <table class="kv-table">
+      <tr><th>Campo</th><th>O que é</th><th>Exemplo</th></tr>
+      <tr><td>URL Horário Político</td><td>Endereço do stream de áudio do HPEG, fornecido pela sua afiliada ou provedor. <strong>Diferente</strong> da URL da Voz do Brasil</td><td>http://stream.tse.gov.br:8000/hpeg</td></tr>
+      <tr><td>Manhã — Início</td><td>Horário de início do bloco matutino (editável). Padrão: 07:00</td><td>07:00</td></tr>
+      <tr><td>Manhã — Até</td><td>Horário de encerramento do bloco matutino</td><td>07:30</td></tr>
+      <tr><td>Tarde — Início</td><td>Horário de início do bloco vespertino (editável). Padrão: 12:00</td><td>12:00</td></tr>
+      <tr><td>Tarde — Até</td><td>Horário de encerramento do bloco vespertino</td><td>13:00</td></tr>
+    </table>
+
+    <div class="card destaque">
+      <div class="card-title">✔ Dias de transmissão</div>
+      <p>O Horário Político é transmitido de <strong>segunda-feira a sábado</strong>. Os domingos são automaticamente excluídos. Os horários de início e término são editáveis — ajuste sempre que o TSE alterar a grade.</p>
+    </div>
+
+    <div class="card destaque">
+      <div class="card-title">✔ Salvar configurações</div>
+      <p>Após preencher a URL e os horários, clique em <span class="ui-btn verde">Salvar Configurações</span> no módulo Voz do Brasil — o mesmo botão grava tanto as configurações da VdB quanto as do Horário Político.</p>
+    </div>
+
+    <h3>⚡ Acionar Modo Manual — HP</h3>
+    <p>O botão <span class="ui-btn verde">⚡ Acionar Modo Manual — HP</span> inicia o stream do Horário Político imediatamente, independente do horário programado. Use quando o TSE adiantar o bloco ou quando precisar testar a conexão.</p>
+
+    <table class="kv-table">
+      <tr><th>Estado</th><th>Aparência do botão</th><th>O que acontece</th></tr>
+      <tr><td>Modo automático (padrão)</td><td><span class="ui-btn verde">⚡ Acionar Modo Manual — HP</span></td><td>Clique inicia o stream do HP agora e ativa modo manual</td></tr>
+      <tr><td>Modo manual ativo</td><td><span class="ui-btn amber">⏹ Manual HP ATIVO — Voltar ao Auto</span></td><td>Clique para o stream e retorna ao modo automático</td></tr>
+    </table>
+
+    <h3>VU meter do Horário Político</h3>
+    <p>O módulo possui seu próprio medidor VU, separado do medidor da Voz do Brasil. Ele aparece apenas quando o stream do HP está no ar, permitindo ao operador confirmar visualmente que o áudio está chegando corretamente.</p>
+
+    <h3>Reconexão automática</h3>
+    <p>Se o stream do Horário Político cair durante a transmissão, o módulo tenta reconectar automaticamente a cada 5 segundos. O indicador exibirá <span class="led amber">↺ Reconectando HP...</span> enquanto aguarda.</p>
+
+    <div class="card erro">
+      <div class="card-title">✘ Stream do HP não conecta?</div>
+      <p>Verifique: (1) A URL do Horário Político está preenchida — <strong>não confunda com a URL da Voz do Brasil</strong>; (2) Tente abrir a URL em um navegador para confirmar que o stream está no ar; (3) Verifique se o período eleitoral está ativo — fora do período eleitoral o TSE não disponibiliza o stream.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════ FAQ ══════════════════ -->
+  <section id="faq">
+    <div class="sec-eyebrow">Dúvidas</div>
+    <h2><span class="icon">❓</span> Perguntas Frequentes</h2>
+
+    <div class="faq-item">
+      <div class="faq-q">O programa precisa ficar aberto o tempo todo?</div>
+      <div class="faq-a">Sim. O Maestro precisa estar rodando para gerar os horários e transmitir. Quando você minimiza a janela, ele vai para a bandeja do Windows (relógio no canto direito da tela) e continua funcionando normalmente. Configure o Windows para iniciar o programa automaticamente ao ligar o computador.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Como configuro o programa para iniciar com o Windows?</div>
+      <div class="faq-a">Durante a instalação, marque a opção <strong>"Iniciar automaticamente com o Windows"</strong>. Se já instalou sem marcar essa opção, reinstale o programa e marque na segunda tela do instalador.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">O arquivo HoraCerta.mp3 não está sendo atualizado</div>
+      <div class="faq-a">Verifique se o módulo Hora Certa não está pausado (o botão deve mostrar "⏸ Pausar", não "▶ Retomar"). Verifique também se o horário atual está dentro da janela configurada em Configurações → Horário início/fim. Clique em "⚡ Gerar Agora" para testar.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">O áudio gerado está em silêncio ou com volume baixo</div>
+      <div class="faq-a">Verifique o volume dos arquivos MP3 na pasta Horarios\. Os arquivos de locução precisam ter volume adequado. Se os jingles estiverem muito altos ou baixos, ajuste o volume deles antes de colocar na pasta jinglehora\.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Posso usar o programa em dois computadores com a mesma licença?</div>
+      <div class="faq-a">Não. A licença é vinculada ao hardware de um único computador. Para usar em outro computador, entre em contato com o desenvolvedor para obter uma licença adicional.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Troquei de computador. Como transfiro a licença?</div>
+      <div class="faq-a">Instale o programa no novo computador, abra-o e anote a Chave da Máquina exibida na tela de ativação. Entre em contato com o desenvolvedor informando a nova chave para receber uma chave de ativação para o novo computador.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">O streaming cai sozinho após alguns minutos</div>
+      <div class="faq-a">Isso geralmente indica instabilidade na conexão com a internet ou no servidor. Verifique sua conexão e entre em contato com o provedor do servidor. O programa tentará reconectar automaticamente em algumas situações.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">A Voz do Brasil não inicia automaticamente às 19h00</div>
+      <div class="faq-a">Verifique se a URL do stream está preenchida no campo <strong>URL do Stream</strong> do Módulo Voz do Brasil. O badge <strong>🤖 AUTO — Seg–Sex 19h00</strong> precisa estar visível e piscando para que o modo automático esteja ativo. Certifique-se também de que o programa está aberto (pode estar minimizado na bandeja). A inicialização automática só ocorre em dias úteis (segunda a sexta).</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">O Jazler não silencia durante a Voz do Brasil</div>
+      <div class="faq-a">Confirme que o campo <strong>Nome do app no mixer</strong> está exatamente igual ao nome que aparece no Mixer de Volume do Windows (clique com botão direito no ícone de som na bandeja → "Abrir Mixer de Volume"). O nome é sensível a maiúsculas e minúsculas. O campo <strong>Placa de áudio Jazler</strong> também precisa ser o dispositivo correto onde o Jazler reproduz o áudio.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Como configuro o Jazler para tocar o HoraCerta.mp3?</div>
+      <div class="faq-a">No Jazler, crie um evento do tipo "File Player" apontando para <code style="font-family:var(--font-mono);font-size:12px;color:var(--accent)">C:\RelogioFalante\Saida\HoraCerta.mp3</code>. Configure para tocar a cada minuto. Como o arquivo é sempre sobrescrito no mesmo caminho, o Jazler sempre tocará a versão atualizada.</div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ SUPORTE ══════════════════ -->
+  <section id="suporte">
+    <div class="sec-eyebrow">Contato</div>
+    <h2><span class="icon">🛟</span> Suporte</h2>
+
+    <p>Em caso de dúvidas não cobertas neste manual ou problemas técnicos, entre em contato com o desenvolvedor:</p>
+
+    <div class="card destaque" style="margin-top:20px">
+      <div class="card-title">✔ Alessandro Gomes — Desenvolvedor</div>
+      <p style="margin-bottom:14px">MBA em Inteligência Artificial · Desenvolvedor do Maestro</p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <a href="https://wa.me/5546988005000" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:10px;background:rgba(0,255,135,0.1);border:1px solid rgba(0,255,135,0.3);border-radius:6px;padding:10px 16px;text-decoration:none;color:var(--accent);font-weight:700;font-size:14px">
+          <span style="font-size:18px">📱</span>
+          <span>WhatsApp: (46) 98800-5000</span>
+        </a>
+        <a href="mailto:alessandrogomesia@gmail.com" style="display:inline-flex;align-items:center;gap:10px;background:rgba(0,255,135,0.1);border:1px solid rgba(0,255,135,0.3);border-radius:6px;padding:10px 16px;text-decoration:none;color:var(--accent);font-weight:700;font-size:14px">
+          <span style="font-size:18px">✉️</span>
+          <span>alessandrogomesia@gmail.com</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="card-title" style="color:var(--muted)">Informações úteis para suporte</div>
+      <p>
+        — Versão do Windows: <em>Configurações → Sistema → Sobre</em><br>
+        — Versão do programa: visível no rodapé da janela principal (<strong>v4.0 · 03/07/2026</strong>)<br>
+        — Erros: clique em <strong>📋 Log de erros</strong> na parte inferior do módulo Hora Certa e copie o conteúdo
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Maestro v4.0</strong> · Desenvolvido por Alessandro Gomes · MBA Inteligência Artificial<br>
+    <span style="font-size:12px;margin-top:6px;display:block">Este manual é confidencial e destinado aos clientes licenciados do software.</span>
+  </footer>
+</main>
+
+<script>
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const links = document.querySelectorAll('nav a');
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('ativo'));
+        const match = document.querySelector(`nav a[href="#${e.target.id}"]`);
+        if (match) match.classList.add('ativo');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+
+  sections.forEach(s => obs.observe(s));
+</script>
